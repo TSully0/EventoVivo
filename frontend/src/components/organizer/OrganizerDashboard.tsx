@@ -57,8 +57,6 @@ import {
   QrCode, 
   ThumbsUp,
   CheckCircle2, 
-  ChevronLeft, 
-  ChevronRight,
   User,
   RotateCcw,
   Ban,

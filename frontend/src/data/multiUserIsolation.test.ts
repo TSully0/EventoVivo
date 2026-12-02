@@ -33,7 +33,6 @@ const sessions: SessionItem[] = [
     location: 'Aula 1',
     capacity: 10,
     reserved: 0,
-    status: 'normal',
   },
   {
     id: 'ses-b',
@@ -44,7 +43,6 @@ const sessions: SessionItem[] = [
     location: 'Aula 2',
     capacity: 10,
     reserved: 0,
-    status: 'normal',
   },
   {
     id: 'ses-c',
@@ -55,7 +53,6 @@ const sessions: SessionItem[] = [
     location: 'Aula 3',
     capacity: 1,
     reserved: 1,
-    status: 'lleno',
   },
 ];
 

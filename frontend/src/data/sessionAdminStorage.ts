@@ -54,19 +54,6 @@ function readArray<T>(key: string): T[] {
   }
 }
 
-function removeSessionEntries<T extends { sessionId?: string }>(
-  key: string,
-  sessionId: string
-): number {
-  const entries = readArray<T>(key);
-  const remaining = entries.filter((entry) => entry.sessionId !== sessionId);
-  const removed = entries.length - remaining.length;
-  if (removed > 0) {
-    localStorage.setItem(key, JSON.stringify(remaining));
-  }
-  return removed;
-}
-
 export function deleteSessionData(sessionId: string): DeleteSessionResult {
   const lockOwner = createLockOwner('session-delete');
   if (!acquireStorageLock(STORAGE_KEY_ENROLLMENT_LOCK, lockOwner)) {
