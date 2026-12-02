@@ -70,6 +70,7 @@ export const ParticipantHeader: React.FC<ParticipantHeaderProps> = ({
           </div>
           <button
             type="button"
+            aria-label="Cambiar contraseña"
             onClick={onChangePassword}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
             title="Cambiar contraseña"
@@ -79,6 +80,7 @@ export const ParticipantHeader: React.FC<ParticipantHeaderProps> = ({
           </button>
           <button
             type="button"
+            aria-label="Cerrar sesión"
             onClick={onLogout}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
             title="Cerrar sesión"

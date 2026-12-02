@@ -635,9 +635,9 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
     : [];
 
   return (
-    <div className="flex h-screen w-full bg-[#f4f7fb] overflow-hidden text-slate-800 antialiased font-sans">
+    <div className="flex min-h-screen w-full flex-col bg-[#f4f7fb] text-slate-800 antialiased font-sans lg:h-screen lg:flex-row lg:overflow-hidden">
       {/* 1. LEFT SIDEBAR (Original #0c1e38) */}
-      <aside className="w-56 shrink-0 bg-[#0c1e38] flex flex-col justify-between text-slate-300 select-none shadow-md">
+      <aside className="flex w-full shrink-0 flex-col bg-[#0c1e38] text-slate-300 shadow-md select-none lg:w-56 lg:justify-between">
         <div>
           {/* Logo Brand */}
           <div className="h-16 px-5 flex items-center gap-2.5 border-b border-slate-800/80">
@@ -652,65 +652,75 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
           </div>
 
           {/* Navigation Links */}
-          <nav className="p-3 space-y-1 text-xs font-medium">
+          <nav className="flex items-center justify-between gap-1 p-2 text-xs font-medium lg:block lg:space-y-1 lg:p-3">
             <button
+              aria-label="Agenda"
+              title="Agenda"
               onClick={() => setActiveNav('agenda')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+              className={`flex w-full flex-1 items-center justify-center gap-3 rounded-xl px-3 py-2.5 transition-all cursor-pointer lg:justify-start ${
                 activeNav === 'agenda'
                   ? 'bg-[#152e53] text-white font-semibold shadow-inner'
                   : 'text-slate-400 hover:text-white hover:bg-white/5'
               }`}
             >
               <Calendar className="w-4 h-4 text-cyan-400" />
-              <span>Agenda</span>
+              <span className="hidden lg:inline">Agenda</span>
             </button>
 
             <button
+              aria-label="Acreditación"
+              title="Acreditación"
               onClick={() => setActiveNav('acreditacion')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+              className={`flex w-full flex-1 items-center justify-center gap-3 rounded-xl px-3 py-2.5 transition-all cursor-pointer lg:justify-start ${
                 activeNav === 'acreditacion'
                   ? 'bg-[#152e53] text-white font-semibold shadow-inner'
                   : 'text-slate-400 hover:text-white hover:bg-white/5'
               }`}
             >
               <UserCheck className="w-4 h-4 text-slate-400" />
-              <span>Acreditación</span>
+              <span className="hidden lg:inline">Acreditación</span>
             </button>
 
             <button
+              aria-label="Lista de Espera"
+              title="Lista de Espera"
               onClick={() => setActiveNav('espera')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+              className={`flex w-full flex-1 items-center justify-center gap-3 rounded-xl px-3 py-2.5 transition-all cursor-pointer lg:justify-start ${
                 activeNav === 'espera'
                   ? 'bg-[#152e53] text-white font-semibold shadow-inner'
                   : 'text-slate-400 hover:text-white hover:bg-white/5'
               }`}
             >
               <Users className="w-4 h-4 text-slate-400" />
-              <span>Lista de Espera</span>
+              <span className="hidden lg:inline">Lista de Espera</span>
             </button>
 
             <button
+              aria-label="Estadísticas"
+              title="Estadísticas"
               onClick={() => setActiveNav('estadisticas')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+              className={`flex w-full flex-1 items-center justify-center gap-3 rounded-xl px-3 py-2.5 transition-all cursor-pointer lg:justify-start ${
                 activeNav === 'estadisticas'
                   ? 'bg-[#152e53] text-white font-semibold shadow-inner'
                   : 'text-slate-400 hover:text-white hover:bg-white/5'
               }`}
             >
               <BarChart3 className="w-4 h-4 text-slate-400" />
-              <span>Estadísticas</span>
+              <span className="hidden lg:inline">Estadísticas</span>
             </button>
 
             <button
+              aria-label="Usuarios"
+              title="Usuarios"
               onClick={() => setActiveNav('usuarios')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+              className={`flex w-full flex-1 items-center justify-center gap-3 rounded-xl px-3 py-2.5 transition-all cursor-pointer lg:justify-start ${
                 activeNav === 'usuarios'
                   ? 'bg-[#152e53] text-white font-semibold shadow-inner'
                   : 'text-slate-400 hover:text-white hover:bg-white/5'
               }`}
             >
               <UserCog className="w-4 h-4 text-slate-400" />
-              <span>Usuarios</span>
+              <span className="hidden lg:inline">Usuarios</span>
             </button>
           </nav>
         </div>
@@ -729,25 +739,26 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
       </aside>
 
       {/* 2. MAIN CONTENT AREA (Agenda Interface stays 100% visible and intact) */}
-      <main className="flex-1 flex flex-col h-screen overflow-y-auto">
+      <main className="flex min-w-0 flex-1 flex-col lg:h-screen lg:overflow-y-auto">
         {/* Top Institution Header */}
-        <header className="h-14 px-6 bg-white border-b border-slate-200 flex items-center justify-between shrink-0">
-          <div>
-            <h1 className="text-xs font-semibold text-slate-700 tracking-wide uppercase">
+        <header className="flex shrink-0 flex-col gap-2 border-b border-slate-200 bg-white px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-0 lg:h-14">
+          <div className="min-w-0 sm:flex-1">
+            <h1 className="truncate text-[10px] font-semibold tracking-wide text-slate-700 uppercase sm:text-xs">
               Universidad Laica Eloy Alfaro de Manabí
             </h1>
-            <p className="text-[10px] text-slate-400">
+            <p className="hidden truncate text-[10px] text-slate-400 sm:block">
               Panel de Control - Organizador · Módulo de Gestión de Sesiones
             </p>
           </div>
 
           {/* Header Actions: Profile Avatar in Neutral Gray */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between gap-2 sm:shrink-0 sm:justify-end sm:gap-3">
             <div className="hidden text-right md:block">
               <p className="text-[11px] font-semibold text-slate-700">{currentUser.username}</p>
               <p className="text-[10px] text-slate-400">{currentUser.email}</p>
             </div>
             <button
+              aria-label="Cambiar contraseña"
               onClick={() => setPasswordOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
               title="Cambiar contraseña"
@@ -756,6 +767,7 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
               <span className="hidden sm:inline">Contraseña</span>
             </button>
             <button
+              aria-label="Cerrar sesión"
               onClick={onLogout}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
               title="Cerrar sesión"
@@ -763,7 +775,10 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Salir</span>
             </button>
-            <button className="relative p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-50 cursor-pointer">
+            <button
+              aria-label="Notificaciones"
+              className="relative rounded-lg p-1.5 text-slate-400 hover:bg-slate-50 hover:text-slate-600 cursor-pointer"
+            >
               <Bell className="w-4 h-4" />
               <span className="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full" />
             </button>
@@ -779,7 +794,7 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
         </header>
 
         {/* Dashboard Body */}
-        <div className="p-5 space-y-5 max-w-7xl mx-auto w-full">
+        <div className="mx-auto w-full min-w-0 max-w-7xl space-y-5 p-3 sm:p-5">
           {/* Success Banner if session created or cancelled */}
           {successBanner && (
             <div
@@ -963,7 +978,7 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
           {/* Section: Main Split (Gestión de Sesiones + Últimos Accesos QR) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Left Box: Gestión de Sesiones */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-100 shadow-xs p-5 space-y-4">
+            <div className="min-w-0 lg:col-span-8 bg-white rounded-2xl border border-slate-100 shadow-xs p-3 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <h3 className="text-sm font-bold text-slate-900">
@@ -1006,7 +1021,7 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
 
               {/* Table of Sessions */}
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="w-full min-w-[680px] text-left text-xs">
                   <thead>
                     <tr className="text-slate-400 font-medium border-b border-slate-100 pb-2">
                       <th className="py-2.5 font-semibold text-slate-500">Taller / Evento</th>
@@ -1119,7 +1134,7 @@ export const OrganizerDashboard: React.FC<OrganizerDashboardProps> = ({
             </div>
 
             {/* Right Box: Últimos Accesos QR (3 accesos) */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-100 shadow-xs p-5 space-y-3.5">
+            <div className="min-w-0 lg:col-span-4 bg-white rounded-2xl border border-slate-100 shadow-xs p-3 sm:p-5 space-y-3.5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                 <h3 className="text-sm font-bold text-slate-900">
                   Últimos Accesos QR

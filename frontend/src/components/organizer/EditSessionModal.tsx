@@ -161,7 +161,7 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
             </label>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="space-y-1">
               <span className="font-semibold text-slate-700 flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" /> Hora de inicio

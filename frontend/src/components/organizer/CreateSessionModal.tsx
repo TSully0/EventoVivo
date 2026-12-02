@@ -195,7 +195,7 @@ export const CreateSessionModal: React.FC<CreateSessionModalProps> = ({
               <span className="text-rose-500">*</span>
             </label>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="block text-slate-600 mb-1 text-[11px]">Hora de Inicio</label>
                 <input
